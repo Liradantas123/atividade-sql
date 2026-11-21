@@ -1,6 +1,8 @@
--- ATIVIDADE SENAI - BANCO DE DADOS RPG
+-- ATIVIDADE SENAI BANCO DE DADOS RPG
 
--- Selecionar o banco de dados
+CREATE DATABASE RPG;
+GO
+
 USE RPG;
 GO
 
@@ -51,7 +53,8 @@ CREATE TABLE CLASSES_HABILIDADES (
 );
 GO
 
--- Conferir as tabelas criadas
+-- Conferir as tabelas criadas e os relacionamentos entre as tabelas
+-- OPCIONAL
 USE RPG;
 GO
 
@@ -60,7 +63,6 @@ FROM sys.tables
 ORDER BY name;
 GO
 
--- Conferir os relacionamentos entre as tabelas
 SELECT
     OBJECT_NAME(parent_object_id) AS Tabela,
     name AS NomeDaChaveEstrangeira,
