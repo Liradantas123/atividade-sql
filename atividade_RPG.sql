@@ -1,72 +1,43 @@
--- ATIVIDADE SENAI BANCO DE DADOS RPG
-
-CREATE DATABASE RPG;
+CREATE DATABASE RPG
 GO
 
-USE RPG;
+USE RPG
 GO
 
--- Tabela de usuarios
-CREATE TABLE USUARIOS (
-    UsuarioId INT PRIMARY KEY IDENTITY(1,1),
+CREATE TABLE Usuarios (
+    Id INT PRIMARY KEY IDENTITY,
     Email VARCHAR(150) NOT NULL,
     Senha VARCHAR(255) NOT NULL
-);
+)
 GO
 
--- Tabela de classes
-CREATE TABLE CLASSES (
-    ClasseId INT PRIMARY KEY IDENTITY(1,1),
+CREATE TABLE Classes (
+    Id INT PRIMARY KEY IDENTITY,
     Nome VARCHAR(100) NOT NULL,
     Descricao VARCHAR(500)
-);
+)
 GO
 
--- Tabela de habilidades
-CREATE TABLE HABILIDADES (
-    HabilidadeId INT PRIMARY KEY IDENTITY(1,1),
+CREATE TABLE Habilidades (
+    Id INT PRIMARY KEY IDENTITY,
     Nome VARCHAR(100) NOT NULL
-);
+)
 GO
 
--- Tabela de personagens
-CREATE TABLE PERSONAGENS (
-    PersonagemId INT PRIMARY KEY IDENTITY(1,1),
+CREATE TABLE Personagens (
+    Id INT PRIMARY KEY IDENTITY,
     NomePersonagem VARCHAR(100) NOT NULL,
-    UsuarioId INT NOT NULL,
-    ClasseId INT NOT NULL,
-
-    FOREIGN KEY (UsuarioId) REFERENCES USUARIOS(UsuarioId),
-    FOREIGN KEY (ClasseId) REFERENCES CLASSES(ClasseId)
-);
+    UsuarioId INT NOT NULL REFERENCES USUARIOS(Id),
+    ClasseId INT NOT NULL REFERENCES CLASSES(Id)
+    
+)
 GO
 
--- Tabela de relacionamento entre classes e habilidades
 CREATE TABLE CLASSES_HABILIDADES (
-    ClasseId INT NOT NULL,
-    HabilidadeId INT NOT NULL,
+    ClasseId INT NOT NULL REFERENCES CLASSES(Id),
+    HabilidadeId INT NOT NULL REFERENCES HABILIDADES(Id),
 
-    PRIMARY KEY (ClasseId, HabilidadeId),
+    PRIMARY KEY (ClasseId, HabilidadeId)
 
-    FOREIGN KEY (ClasseId) REFERENCES CLASSES(ClasseId),
-    FOREIGN KEY (HabilidadeId) REFERENCES HABILIDADES(HabilidadeId)
-);
-GO
-
--- Conferir as tabelas criadas e os relacionamentos entre as tabelas
--- OPCIONAL
-USE RPG;
-GO
-
-SELECT name AS NomeDaTabela
-FROM sys.tables
-ORDER BY name;
-GO
-
-SELECT
-    OBJECT_NAME(parent_object_id) AS Tabela,
-    name AS NomeDaChaveEstrangeira,
-    OBJECT_NAME(referenced_object_id) AS TabelaReferenciada
-FROM sys.foreign_keys
-ORDER BY Tabela;
+   )
 GO
